@@ -1,0 +1,96 @@
+/* ============================================================
+   «Услуги мастеров» — стиль страницы
+   Тёмная неоновая тема. Работает с любым HTML: стили навешаны
+   на сами теги, так что подключать можно даже не меняя разметку.
+   ============================================================ */
+
+/* ---------- Палитра (меняйте тут — и вся страница перекрасится) ---------- */
+:root {
+    --bg:       #12141d;   /* фон страницы */
+    --bg-card:  #1b1e2b;   /* фон карточек */
+    --accent:   #ffb020;   /* «голда» — главный акцент */
+    --accent-2: #00d4ff;   /* неоново-голубой */
+    --text:     #e8eaf2;   /* основной текст */
+    --text-dim: #9aa1b5;   /* приглушённый текст */
+}
+
+/* ---------- База ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background:
+        radial-gradient(circle at 15% 8%, rgba(0, 212, 255, .09), transparent 45%),
+        radial-gradient(circle at 85% 92%, rgba(255, 176, 32, .08), transparent 45%),
+        var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 60px 20px;
+}
+
+/* ---------- Главный заголовок «Услуги мастеров» ---------- */
+h1:first-of-type {
+    text-align: center;
+    font-size: 2.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, var(--accent-2), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 18px rgba(0, 212, 255, .25));
+    margin-bottom: 55px;
+}
+
+/* ---------- Заголовки мастеров — каждая в виде неоновой карточки ---------- */
+h1 + h1,
+h2 + h1,
+h1 + h2,
+h2 + h2 {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, .07);
+    border-left: 4px solid var(--accent);
+    border-radius: 14px;
+    padding: 30px 28px;
+    margin: 0 auto 26px;
+    max-width: 720px;
+    width: 100%;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .35);
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    cursor: default;
+}
+
+h1 + h1:hover,
+h2 + h1:hover,
+h1 + h2:hover,
+h2 + h2:hover {
+    transform: translateY(-5px);
+    border-left-color: var(--accent-2);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, .5), 0 0 22px rgba(0, 212, 255, .12);
+}
+
+/* Имена мастеров */
+h1:not(:first-of-type),
+h2 {
+    font-size: 1.5rem;
+    color: var(--accent);
+    margin-bottom: 12px;
+    letter-spacing: .5px;
+}
+
+/* Описания под именами */
+p {
+    color: var(--text-dim);
+    line-height: 1.6;
+    font-size: 1.05rem;
+    max-width: 720px;
+    margin: 0 auto 26px;
+    padding: 0 6px;
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 600px) {
+    body { padding: 40px 16px; }
+    h1:first-of-type { font-size: 1.9rem; }
+    h1 + h1, h2 + h1, h1 + h2, h2 + h2 { padding: 24px 18px; }
+}

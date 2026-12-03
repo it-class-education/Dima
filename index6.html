@@ -1,0 +1,35 @@
+<p>5 звезд: программисту руки целовал(Димасик)</p>
+<h1>Напишите отзыв(хороший),а если он будет плохой или не напишите отзыв,то инженер Димасик придет и за вас напишет отзыв</h1>
+<link rel="stylesheet" href="style5.css">
+<fieldset class="rating">
+  <input type="radio" id="star-5" name="rating" value="5">
+  <label for="star-5" title="5 звёзд">★ ★ ★ ★ ★</label>
+
+  <input type="radio" id="star-4" name="rating" value="4">
+  <label for="star-4" title="4 звезды">★ ★ ★ ★</label>
+
+  <input type="radio" id="star-3" name="rating" value="3">
+  <label for="star-3" title="3 звезды">★ ★ ★</label>
+
+  <input type="radio" id="star-2" name="rating" value="2">
+  <label for="star-2" title="2 звезды">★ ★</label>
+
+  <input type="radio" id="star-1" name="rating" value="1" disabled>
+  <label for="star-1" title="1 звезда (неактивно)"></label>
+</fieldset>
+<label for="message">Введите отзыв:</label>
+<textarea id="message" placeholder="..."></textarea>
+<button onclick="showMessage()">отправить</button>
+
+<script>
+function showMessage() {
+  
+  const message = document.getElementById('message').value;
+  
+ 
+  document.getElementById('output').innerHTML = message;
+}
+</script>
+
+<div id="output"></div>
+<img src="звезды.jpg" alt="5звезд">                                                   

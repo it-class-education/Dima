@@ -1,0 +1,99 @@
+/* style5.css — оформление страницы контактов */
+
+:root {
+  --bg: #0e1420;
+  --card: #1a2334;
+  --accent: #4fc3f7;   /* неоново-голубой */
+  --gold: #e8c46b;     /* золотой, как у Кабельджона */
+  --text: #eaf2fb;
+  --muted: #8fa3bd;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background:
+    radial-gradient(600px 400px at 15% 0%, rgba(79, 195, 247, 0.10), transparent 60%),
+    radial-gradient(500px 380px at 90% 100%, rgba(232, 196, 107, 0.08), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* каждый заголовок — отдельная карточка */
+h1, h2, h3 {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin: 14px 0;
+  padding: 22px 26px;
+  background: var(--card);
+  border: 1px solid rgba(79, 195, 247, 0.22);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.40);
+  font-weight: 600;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+h1:hover, h2:hover, h3:hover {
+  transform: translateY(-4px);
+  border-color: rgba(232, 196, 107, 0.45);
+  box-shadow: 0 16px 48px rgba(79, 195, 247, 0.15);
+}
+
+/* золотая полоска слева */
+h1::before, h2::before, h3::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, var(--accent), var(--gold));
+}
+
+h1 {
+  font-size: 26px;
+  letter-spacing: 0.3px;
+}
+
+h2 {
+  font-size: 22px;
+}
+
+h3 {
+  font-size: 20px;
+}
+
+/* нижняя подпись — приглушённая */
+p {
+  margin-top: 26px;
+  color: var(--muted);
+  font-size: 17px;
+  font-style: italic;
+  text-align: center;
+  animation: fadein 1.2s ease-out both;
+}
+
+@keyframes fadein {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 20px; padding: 18px 20px; }
+  h2 { font-size: 18px; padding: 18px 20px; }
+  h3 { font-size: 16px; padding: 18px 20px; }
+  p  { font-size: 15px; }
+}

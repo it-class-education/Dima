@@ -1,0 +1,152 @@
+/* style6.css — оформление страницы отзывов */
+
+:root {
+  --bg: #12101c;
+  --card: #1e1930;
+  --accent: #4fc3f7;   /* неоново-голубой */
+  --gold: #e8c46b;     /* звёздное золото */
+  --text: #eae6f2;
+  --muted: #9a91b8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background:
+    radial-gradient(600px 420px at 20% 0%, rgba(232, 196, 107, 0.10), transparent 60%),
+    radial-gradient(520px 400px at 85% 100%, rgba(79, 195, 247, 0.10), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* отзыв-цитата вверху */
+h1 {
+  position: relative;
+  max-width: 620px;
+  width: 100%;
+  margin-bottom: 26px;
+  padding: 26px 30px 26px 34px;
+  background: var(--card);
+  border: 1px solid rgba(232, 196, 107, 0.25);
+  border-radius: 16px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.45);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.5;
+  animation: rise 0.8s ease-out both;
+}
+
+/* золотая полоска слева */
+h1::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, var(--accent), var(--gold));
+}
+
+/* подпись про Димасика — приглушённая */
+h1 span {
+  display: block;
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* строка-приглашение */
+p {
+  max-width: 620px;
+  width: 100%;
+  margin-bottom: 20px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* звёзды — крупные и золотые */
+b {
+  display: block;
+  font-size: 34px;
+  letter-spacing: 8px;
+  color: var(--gold);
+  text-shadow:
+    0 0 12px rgba(232, 196, 107, 0.6),
+    0 0 30px rgba(232, 196, 107, 0.3);
+  margin-bottom: 22px;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.75; }
+}
+
+/* поле ввода отзыва */
+input[type="text"] {
+  width: 100%;
+  max-width: 620px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  background: var(--card);
+  border: 1px solid rgba(79, 195, 247, 0.3);
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+input[type="text"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(79, 195, 247, 0.15);
+}
+
+/* кнопка «отправить» */
+button {
+  padding: 14px 44px;
+  background: linear-gradient(135deg, var(--accent), var(--gold));
+  border: none;
+  border-radius: 12px;
+  color: #16121f;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(79, 195, 247, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(232, 196, 107, 0.35);
+}
+
+button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 18px; padding: 20px 20px 20px 26px; }
+  b  { font-size: 26px; letter-spacing: 5px; }
+}
